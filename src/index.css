@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #1c1c1a;
+  --color-muted: #6b6a65;
+  --color-faint: #9a9890;
+  --color-line: #e4e2dc;
+  --color-paper: #f7f6f3;
+  --color-accent: #0f6b62;
+  --color-accent-hover: #0b5850;
+  --color-accent-soft: #e8f1ef;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-accent-soft); }
+@layer base {
+  a { color: var(--color-accent); text-underline-offset: 3px; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid color-mix(in srgb, var(--color-accent) 40%, transparent); outline-offset: 2px; border-radius: 2px; }
+}
+
+@media print {
+  html, body { background: white; }
+  .no-print { display: none !important; }
+  .print-break { break-inside: avoid; }
+  @page { margin: 14mm; }
+}
